@@ -1,83 +1,113 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Simple Image Slider</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f4f4;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-    .slider {
-      width: 400px;
-      height: 250px;
-      position: relative;
-      overflow: hidden;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-      background: #000;
-    }
-    .slider img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-    .slider img.active {
-      display: block;
-    }
-    .buttons {
-      position: absolute;
-      width: 100%;
-      top: 50%;
-      display: flex;
-      justify-content: space-between;
-      transform: translateY(-50%);
-    }
-    .buttons button {
-      background: rgba(0,0,0,0.6);
-      color: white;
-      border: none;
-      padding: 10px 15px;
-      cursor: pointer;
-      font-size: 18px;
-    }
-    .buttons button:hover {
-      background: rgba(0,0,0,0.8);
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A modern responsive image slider with automatic slideshow and navigation controls.">
+  <title>Image Slider | Explore the World</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="slider">
-    <img src="https://picsum.photos/id/1015/600/400" class="active">
-    <img src="https://picsum.photos/id/1016/600/400">
-    <img src="https://picsum.photos/id/1018/600/400">
-    <div class="buttons">
-      <button onclick="prevSlide()">❮</button>
-      <button onclick="nextSlide()">❯</button>
-    </div>
-  </div>
-  <script>
-    let currentIndex = 0;
-    const slides = document.querySelectorAll('.slider img');
-    function showSlide(index) {
-      slides.forEach(slide => slide.classList.remove('active'));
-      slides[index].classList.add('active');
-    }
-    function nextSlide() {
-      currentIndex = (currentIndex + 1) % slides.length;
-      showSlide(currentIndex);
-    }
-    function prevSlide() {
-      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
-      showSlide(currentIndex);
-    }
-    // Auto slide every 3 seconds
-    setInterval(nextSlide, 3000);
-  </script>
+
+  <main class="page-container">
+    <header class="page-header">
+      <p class="eyebrow">VISUAL JOURNEY</p>
+      <h1>Explore the World</h1>
+      <p class="subtitle">
+        Discover beautiful places through our image gallery.
+      </p>
+    </header>
+
+    <section class="slider-section" aria-label="Image slideshow">
+      <div class="slider" id="slider">
+
+        <div class="slides">
+          <div class="slide active">
+            <img
+              src="https://picsum.photos/id/1015/1200/700"
+              alt="Beautiful mountain landscape"
+            >
+            <div class="slide-caption">
+              <span>01 / 05</span>
+              <h2>Mountain Escape</h2>
+              <p>Find peace in the beauty of nature.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <img
+              src="https://picsum.photos/id/1016/1200/700"
+              alt="Scenic natural landscape"
+            >
+            <div class="slide-caption">
+              <span>02 / 05</span>
+              <h2>Nature's Beauty</h2>
+              <p>Every view tells a beautiful story.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <img
+              src="https://picsum.photos/id/1018/1200/700"
+              alt="Peaceful mountain scenery"
+            >
+            <div class="slide-caption">
+              <span>03 / 05</span>
+              <h2>Peaceful Horizons</h2>
+              <p>Take a moment to enjoy the view.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <img
+              src="https://picsum.photos/id/1019/1200/700"
+              alt="Beautiful outdoor scenery"
+            >
+            <div class="slide-caption">
+              <span>04 / 05</span>
+              <h2>Into the Wild</h2>
+              <p>Adventure begins beyond the ordinary.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <img
+              src="https://picsum.photos/id/1020/1200/700"
+              alt="Scenic travel destination"
+            >
+            <div class="slide-caption">
+              <span>05 / 05</span>
+              <h2>Dream Destinations</h2>
+              <p>Make every journey memorable.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="nav-btn prev-btn" id="prevBtn"
+          aria-label="Previous slide">&#10094;</button>
+
+        <button class="nav-btn next-btn" id="nextBtn"
+          aria-label="Next slide">&#10095;</button>
+
+        <button class="play-btn" id="playBtn"
+          aria-label="Pause slideshow">Ⅱ</button>
+
+        <div class="slide-counter" id="slideCounter"
+          aria-live="polite">01 / 05</div>
+      </div>
+
+      <div class="slider-footer">
+        <div class="dots" id="dots" aria-label="Choose a slide"></div>
+        <p>Use the arrows or dots to explore</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Designed with creativity and code.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
